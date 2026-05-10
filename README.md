@@ -96,3 +96,60 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+## Custom endpoints
+
+### POST /chat (General)
+
+Request body:
+
+```json
+{
+  "question": "Pregunta general"
+}
+```
+
+### POST /chat/oracle-sql
+
+Request body:
+
+```json
+{
+  "question": "Explica LEFT JOIN vs INNER JOIN"
+}
+```
+
+### POST /chat/angular
+
+Request body:
+
+```json
+{
+  "question": "Genera un componente standalone con Angular Material"
+}
+```
+
+### POST /chat/nestjs
+
+Request body:
+
+```json
+{
+  "question": "Explica una arquitectura modular en NestJS"
+}
+```
+
+Todas las respuestas incluyen:
+
+```json
+{
+  "answer": "...",
+  "blocks": [
+    {
+      "type": "oracle-sql",
+      "content": "...",
+      "raw": "..."
+    }
+  ]
+}
+```

@@ -8,7 +8,7 @@ import { SYSTEM_PROMPT } from '../../../config/prompts/system-prompt';
 import {
   OllamaGenerateRequest,
   OllamaGenerateResponse,
-} from '../model/ollama.model';
+} from '../../../common/models/ollama.model';
 
 @Injectable()
 export class ChatService {

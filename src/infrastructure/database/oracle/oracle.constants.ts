@@ -1,0 +1,1 @@
+export const ORACLE_POOL_NAME = 'CHARLYGPT_POOL';

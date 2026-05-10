@@ -1,12 +1,24 @@
 import { Module } from '@nestjs/common';
-import { HttpModule } from '@nestjs/axios';
-import { ConfigModule } from '@nestjs/config';
-import { ChatController } from './controller/chat.controller';
-import { ChatService } from './service/chat.service';
+import { ChatController } from './controllers/chat.controller';
+import { ChatService } from './services/chat.service';
+import { ChatRepository } from '../../infrastructure/repositories/chat.repository';
+import { OracleModule } from '../../infrastructure/database/oracle/oracle.module';
+import { SharedAiModule } from '../shared-ai/shared-ai.module';
+import { KnowledgeRetrievalModule } from '../knowledge-retrieval/knowledge-retrieval.module';
 
 @Module({
-  imports: [HttpModule, ConfigModule],
+  imports: [OracleModule, SharedAiModule, KnowledgeRetrievalModule],
   controllers: [ChatController],
-  providers: [ChatService],
+  providers: [
+    {
+      provide: 'IChatService',
+      useClass: ChatService,
+    },
+    {
+      provide: 'IChatRepository',
+      useClass: ChatRepository,
+    },
+  ],
+  exports: ['IChatService', 'IChatRepository'],
 })
 export class ChatModule {}

@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AppModule } from './app.module';
+import { ApiKeyGuard } from './common/guards/api-key.guard';
 
 async function bootstrap() {
   const logger = new Logger('Bootstrap');
@@ -21,6 +22,10 @@ async function bootstrap() {
 
   // Habilitar CORS para integración con Angular
   app.enableCors();
+
+  // Aplicar ApiKeyGuard globalmente
+  const apiKeyGuard = app.get<ApiKeyGuard>(ApiKeyGuard);
+  app.useGlobalGuards(apiKeyGuard);
 
   await app.listen(port);
   logger.log(`Application is running on: http://localhost:${port}`);
